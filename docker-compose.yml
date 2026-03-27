@@ -1,0 +1,30 @@
+services:
+  obs-watchdog:
+    build: .
+    image: obs-watchdog:latest
+    container_name: obs-watchdog
+    restart: unless-stopped
+
+    environment:
+      # OBS WebSocket
+      OBS_HOST: host.docker.internal
+      OBS_PORT: 4455
+      OBS_PASSWORD: ""
+      # Watchdog timing
+      CHECK_INTERVAL_MS: 10000
+      RECONNECT_BASE_MS: 5000
+      RECONNECT_MAX_MS: 60000
+      # StartStream retry
+      START_RETRY_LIMIT: 3
+      START_RETRY_DELAY_MS: 5000
+
+    # Needed on Linux to reach OBS on the host machine.
+    # On macOS/Windows Docker Desktop, host.docker.internal resolves automatically.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

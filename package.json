@@ -1,0 +1,15 @@
+{
+  "name": "obs-watchdog",
+  "version": "1.0.0",
+  "description": "KeepAlive Streaming",
+  "license": "ISC",
+  "author": "",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "obs-websocket-js": "^5.0.8"
+  }
+}
