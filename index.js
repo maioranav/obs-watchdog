@@ -160,12 +160,15 @@ obs.on("ConnectionError", (err) => {
 obs.on("StreamStateChanged", ({ outputActive, outputState }) => {
   if (outputActive) {
     info(`OBS event: stream started (state=${outputState}).`);
+    startRetryCount = 0;
   } else {
     warn(`OBS event: stream stopped (state=${outputState}).`);
-    // Trigger an immediate check instead of waiting for the next interval
-    clearTimeout(startRetryTimer);
-    startRetryCount = 0;
-    setTimeout(checkStream, 2000); // small delay to let OBS settle
+    // Only trigger an immediate check when stream fully stopped, not during transitions
+    if (outputState === "OBS_STREAM_STOPPED") {
+      clearTimeout(startRetryTimer);
+      startRetryCount = 0;
+      setTimeout(checkStream, 2000); // small delay to let OBS settle
+    }
   }
 });
 

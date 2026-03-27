@@ -87,7 +87,7 @@ All settings are controlled via environment variables. No config file is needed.
 | OBS starts later | Automatically connects and begins watching as soon as OBS is reachable |
 | Wrong password | Logs an authentication error and retries (password won't change at runtime, but the retry loop keeps the watchdog alive) |
 | Stream stops / crashes | Detected within `CHECK_INTERVAL_MS`; `StartStream` is sent immediately |
-| OBS emits `StreamStateChanged` | An immediate re-check is triggered (2 s delay to let OBS settle), no need to wait for the next poll |
+| OBS emits `StreamStateChanged` (stopped) | An immediate re-check is triggered (2 s delay to let OBS settle) only on `OBS_STREAM_STOPPED`; intermediate states (`STARTING`, `STOPPING`) are ignored to prevent retry loops |
 | `StartStream` fails | Retried up to `START_RETRY_LIMIT` times with `START_RETRY_DELAY_MS` between attempts |
 | OBS crashes mid-session | WebSocket close event triggers reconnect back-off loop |
 | Stream already active (race) | OBS error code 500 is caught and treated as success |
